@@ -1,0 +1,48 @@
+# Parámetros del sistema
+#
+# Este archivo centraliza la configuración de la aplicación. Todos los valores
+# son iniciales y deben validarse experimentalmente; no son umbrales médicos
+# universales. Las unidades se indican entre paréntesis.
+#
+# Precedencia: variables de entorno > archivo indicado > ./config/settings.yaml
+#              > valores por defecto del código.
+
+camera:
+  index: 0          # índice de dispositivo de OpenCV
+  width: 1280       # píxeles
+  height: 720       # píxeles
+  fps: 30           # FPS solicitados a la cámara (orientativo)
+  mirror: true      # efecto espejo, natural para el conductor
+
+detection:
+  model_path: models/face_landmarker.task  # ruta relativa a la raíz del proyecto
+  ear_threshold: 0.21                # EAR por defecto (0-1) si no hay calibración
+  eye_closure_seconds: 2.0           # cierre continuo que se considera somnolencia (s)
+  perclos_window_seconds: 60.0       # ventana deslizante de PERCLOS (s)
+  perclos_min_history_seconds: 5.0   # historia mínima antes de usar PERCLOS (s)
+  perclos_warning_threshold: 0.20    # PERCLOS de aviso, fracción 0-1
+  perclos_drowsy_threshold: 0.35     # PERCLOS de somnolencia, fracción 0-1
+  mar_threshold: 0.60                # MAR de bostezo (0-1)
+  yawn_min_seconds: 0.5              # duración mínima de un bostezo (s)
+  head_down_seconds: 1.5             # cabeceo sostenido hacia abajo para avisar (s)
+  unknown_grace_seconds: 3.0         # pérdida de rostro tolerada antes de UNKNOWN (s)
+  recovery_seconds: 4.0              # tiempo para bajar de estado tras mejorar (s)
+  calibration:
+    enabled: true
+    open_seconds: 4.0                # duración de la fase de ojos abiertos (s)
+    closed_seconds: 3.0              # duración de la fase de ojos cerrados (s)
+    neutral_seconds: 3.0             # duración de la fase de cabeza neutra (s)
+
+head_pose:
+  enabled: true
+  pitch_warning_deg: 25.0            # inclinación hacia abajo (grados)
+  yaw_warning_deg: 35.0              # giro lateral (grados)
+
+alerts:
+  enabled: true
+  sound_enabled: true
+  cooldown_seconds: 3.0              # mínimo entre alertas sonoras (s)
+
+session:
+  log_events: true                   # escribe eventos JSONL y resumen CSV
+  output_dir: sessions               # carpeta de salida (relativa al cwd)

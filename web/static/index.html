@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driver Drowsiness Detector · Web</title>
+<meta name="description" content="Detección experimental de somnolencia en el navegador: MediaPipe en el cliente, métricas y estados en el servidor. No se sube video.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%234db2e8'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%230b1118'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"></div>
+    <div>
+      <h1>Driver Drowsiness Detector</h1>
+      <p>Demostración web · experimental, no certificada</p>
+    </div>
+  </div>
+  <div class="topbar-status">
+    <span id="conn-dot" class="dot" aria-hidden="true"></span>
+    <span id="conn-text">Sin conexión</span>
+    <span class="sep">·</span>
+    <span id="fps-text">0 FPS</span>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage" aria-label="Vista de cámara">
+    <div class="video-wrap">
+      <video id="video" playsinline muted autoplay></video>
+      <canvas id="overlay"></canvas>
+
+      <div id="banner" class="banner" role="alert" hidden>
+        ALERTA: SOMNOLENCIA DETECTADA
+      </div>
+
+      <div id="calibration-overlay" class="calibration" hidden>
+        <div class="calibration-step" id="calibration-step">Calibración</div>
+        <div class="calibration-hint" id="calibration-hint"></div>
+        <div class="calibration-bar"><span id="calibration-bar-fill"></span></div>
+      </div>
+
+      <div id="placeholder" class="placeholder">
+        <div class="placeholder-icon" aria-hidden="true">◎</div>
+        <h2>Activa tu cámara para empezar</h2>
+        <p>El análisis facial ocurre en tu navegador. Solo se envían 24 puntos por frame al servidor; nunca video.</p>
+        <button id="start-btn" class="btn primary" type="button">Activar cámara</button>
+        <p id="permission-hint" class="hint">La cámara requiere HTTPS o localhost.</p>
+      </div>
+    </div>
+
+    <div class="stage-footer">
+      <div class="session">
+        <span class="label">Sesión</span>
+        <code id="session-id">—</code>
+      </div>
+      <button id="stop-btn" class="btn ghost" type="button" disabled>Detener</button>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <div class="state-card" id="state-card">
+      <span class="label">Estado estimado</span>
+      <strong id="state-value">DESCONOCIDO</strong>
+      <span id="state-reasons" class="reasons">Sin datos</span>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <span class="label">EAR</span>
+        <strong id="metric-ear">—</strong>
+        <small id="metric-threshold">umbral —</small>
+      </div>
+      <div class="metric">
+        <span class="label">PERCLOS</span>
+        <strong id="metric-perclos">—</strong>
+        <small>ventana deslizante</small>
+      </div>
+      <div class="metric">
+        <span class="label">Cierre ocular</span>
+        <strong id="metric-closed">—</strong>
+        <small>segundos</small>
+      </div>
+      <div class="metric">
+        <span class="label">Parpadeos</span>
+        <strong id="metric-blinks">—</strong>
+        <small id="metric-blink-rate">— /min</small>
+      </div>
+      <div class="metric">
+        <span class="label">Bostezos</span>
+        <strong id="metric-yawns">—</strong>
+        <small>sostenidos</small>
+      </div>
+      <div class="metric">
+        <span class="label">Cabeza</span>
+        <strong id="metric-pitch">—</strong>
+        <small id="metric-yaw">yaw —</small>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="calibrate-btn" class="btn" type="button" disabled>Calibrar</button>
+      <button id="reset-btn" class="btn ghost" type="button" disabled>Restablecer</button>
+    </div>
+    <p id="calibration-status" class="hint">Calibra para ajustar el umbral a tus ojos y a tu postura.</p>
+
+    <div class="privacy">
+      <strong>Privacidad</strong>
+      <p>El video no sale de tu dispositivo. El servidor recibe solo puntos faciales y guarda métricas de sesión, sin imágenes.</p>
+    </div>
+
+    <p class="disclaimer">
+      Herramienta académica y experimental. No es un dispositivo médico ni un sistema certificado de seguridad vial.
+    </p>
+  </aside>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

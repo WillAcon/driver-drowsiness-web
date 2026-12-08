@@ -1,0 +1,40 @@
+# Entorno virtual
+.venv/
+venv/
+env/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Herramientas
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Assets descargables (scripts/download_model.py y vendor_mediapipe_web.py)
+models/*.task
+web/static/vendor/*
+!web/static/vendor/.gitkeep
+
+# Datos generados en ejecución
+sessions/
+data/
+*.csv
+*.jsonl
+*.log
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/

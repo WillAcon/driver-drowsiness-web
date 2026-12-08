@@ -1,0 +1,44 @@
+Driver Drowsiness Detector · Web
+Copyright (c) 2026 The driver-drowsiness contributors
+
+Esta versión web reutiliza el núcleo de detección del proyecto
+`driver-drowsiness` (implementación independiente) y añade una capa FastAPI y un
+cliente de navegador. No contiene código copiado del repositorio de referencia
+`DrivingDrowsyDetector`; solo se reutilizan conceptos y fórmulas publicadas.
+
+Dependencias de terceros
+------------------------
+- OpenCV (opencv-python-headless) — Apache License 2.0
+  https://github.com/opencv/opencv
+- MediaPipe — Apache License 2.0
+  https://github.com/google-ai-edge/mediapipe
+  - `@mediapipe/tasks-vision` (bundle y WASM web), descargado desde npm y
+    verificado por checksum; no se versiona en Git.
+  - `face_landmarker.task` (modelo FaceLandmarker), descargado desde los
+    servidores oficiales de MediaPipe; no se versiona en Git.
+  - La geometría de referencia para la pose de cabeza proviene de
+    `mediapipe/modules/face_geometry/data/canonical_face_model.obj`.
+- NumPy — BSD 3-Clause License
+  https://numpy.org
+- PyYAML — MIT License
+  https://pyyaml.org
+- FastAPI — MIT License
+  https://fastapi.tiangolo.com
+- Uvicorn — BSD 3-Clause License
+  https://www.uvicorn.org
+
+Referencias científicas de los algoritmos
+-----------------------------------------
+- Eye Aspect Ratio (EAR) y detección de parpadeo:
+  T. Soukupová y J. Čech, "Real-Time Eye Blink Detection Using Facial
+  Landmarks", 21st Computer Vision Winter Workshop, 2016.
+- PERCLOS:
+  W. W. Wierwille et al., "Research on vehicle-based driver status/performance
+  monitoring", NHTSA, 1994.
+  D. F. Dinges y R. Grace, "PERCLOS: A valid psychophysiological measure of
+  alertness as assessed by psychomotor vigilance", NHTSA, 1998.
+- Índices de landmarks faciales:
+  Documentación pública de MediaPipe FaceMesh.
+
+Los nombres de productos y marcas mencionados pertenecen a sus respectivos
+titulares.
